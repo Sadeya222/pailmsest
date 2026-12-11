@@ -104,12 +104,9 @@ export default async function HomePage() {
 
       {/* ----------------------------------------------------------------- hero */}
       <section id="top" className="relative isolate overflow-hidden border-b border-ink/15">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="images/records-desk.jpg"
-          alt=""
+        <div
           aria-hidden="true"
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+          className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_78%_24%,rgba(122,95,64,0.22),transparent_34%),linear-gradient(135deg,#d7c8ad_0%,#ede3d1_46%,#b9a184_100%)]"
         />
         <div
           className="absolute inset-0 -z-10"
@@ -209,12 +206,9 @@ export default async function HomePage() {
 
       {/* ---------------------------------------------------------------- band */}
       <div className="relative isolate h-28 overflow-hidden border-y border-ink/15 sm:h-36">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="images/stamp-band.jpg"
-          alt=""
+        <div
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover opacity-80 mix-blend-multiply"
+          className="absolute inset-0 bg-[repeating-linear-gradient(90deg,rgba(125,85,54,0.08)_0px,rgba(125,85,54,0.08)_1px,transparent_1px,transparent_12px),linear-gradient(90deg,#d9c8aa,#c7b08b_48%,#e5d8c2)]"
         />
         <div className="absolute inset-0 bg-paper/35" />
         <p className="relative mx-auto flex h-full max-w-6xl items-center px-4 font-mono text-[10px] uppercase tracking-[0.28em] text-ink/80 sm:px-6">
