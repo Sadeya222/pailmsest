@@ -1,0 +1,48 @@
+# ---------------------------------------------------------------------------
+# /etc/systemd/system/data-collector-api.service
+# Alternative to PM2. Secrets live in /opt/data-collector-api/.env (mode 0600).
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now data-collector-api
+# ---------------------------------------------------------------------------
+[Unit]
+Description=Palimpsest data-collector-api (Fastify -> Supabase)
+Documentation=https://github.com/your-org/palimpsest
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=datacollector
+Group=datacollector
+WorkingDirectory=/opt/data-collector-api
+EnvironmentFile=/opt/data-collector-api/.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node src/server.js
+Restart=always
+RestartSec=5s
+TimeoutStopSec=20s
+KillSignal=SIGTERM
+
+# Structured logs go to journald; the app writes JSON.
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=data-collector-api
+
+# Hardening: the service only needs outbound HTTPS to Supabase and its own port.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallFilter=@system-service
+ReadWritePaths=/opt/data-collector-api/logs
+
+[Install]
+WantedBy=multi-user.target
