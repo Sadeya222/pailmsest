@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { readConsent, type ConsentState } from "@/lib/collector/consent";
 import { useCollector } from "@/lib/collector/use-collector";
 import { acceptConsent, declineConsent, initCollector } from "@/lib/collector/tracker";
@@ -32,12 +33,14 @@ export function ConsentPill() {
 }
 
 export function ConsentModal() {
+  const pathname = usePathname();
   const collector = useCollector();
   const [open, setOpen] = useState(false);
   const [stamping, setStamping] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (pathname.startsWith("/admin")) return;
     initCollector();
 
     const current = readConsent();
@@ -58,7 +61,7 @@ export function ConsentModal() {
       window.removeEventListener(OPEN_EVENT, onOpen);
       window.removeEventListener("consent:changed", onConsentChanged);
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -75,7 +78,7 @@ export function ConsentModal() {
     };
   }, [open]);
 
-  if (!open) return null;
+  if (pathname.startsWith("/admin") || !open) return null;
 
   const handleAccept = async () => {
     setStamping(true);

@@ -24,6 +24,21 @@ npm run dev
 
 The migration has been applied to project `ysurvspcraqdofacvvrm` (region `ap-southeast-2`). For a new environment, apply the SQL file with the Supabase CLI or SQL editor. The two collector tables have RLS enabled, with grants restricted to `service_role`.
 
+## Admin records room
+
+Visit `/admin` to browse activity logs and consent receipts. The interface is password-gated and the API verifies a signed, HTTP-only, same-site session cookie before every records request. It includes user-ID filtering, newest-first pagination, and formatted JSON event payloads. The admin page is marked `noindex` and the API responses are not cached.
+
+The records API runs as the Supabase Edge Function in `supabase/functions/admin-records/`. It uses Supabase's built-in server-side service-role credential, while the Next.js server calls it with a separate shared `ADMIN_API_TOKEN`. Configure that token as a Supabase Edge Function secret and as a Vercel Production environment variable.
+
+Set these **server-only** variables in Vercel (Production and any Preview environment you want to allow):
+
+- `ADMIN_PASSWORD` — private administrator password, at least 16 characters.
+- `ADMIN_SESSION_SECRET` — random signing secret, at least 32 characters.
+- `ADMIN_API_TOKEN` — a different random secret shared with the Supabase Edge Function.
+- `SUPABASE_URL` — `https://ysurvspcraqdofacvvrm.supabase.co` for this project.
+
+Set the same `ADMIN_API_TOKEN` in Supabase Edge Function secrets. The function is deployed with JWT verification disabled because it validates this high-entropy token itself; it has no browser CORS access. Never prefix secrets with `NEXT_PUBLIC_` or commit them. After setting them, redeploy. Admin sessions expire after eight hours. `DATABASE_URL` is separately needed if you want the web app's Postgres health probe to show connected.
+
 ## Collector API
 
 See [`data-collector-api/README.md`](data-collector-api/README.md) for installation, configuration, endpoints, smoke tests, and deployment options. Configure at least:

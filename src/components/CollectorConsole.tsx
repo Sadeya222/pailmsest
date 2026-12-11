@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useCollector } from "@/lib/collector/use-collector";
 import { retryNow, resetConsent, selectStatus, type CollectorStatus } from "@/lib/collector/tracker";
 import { requestConsentForm } from "./ConsentModal";
@@ -121,8 +122,11 @@ export function CollectorConsole() {
 
 /** Persistent bottom strip: proof the tracker stays in sync across the page. */
 export function CollectorStrip() {
+  const pathname = usePathname();
   const state = useCollector();
   const status = selectStatus(state);
+
+  if (pathname.startsWith("/admin")) return null;
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/20 bg-paper/95 backdrop-blur-sm">
